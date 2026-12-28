@@ -33,7 +33,7 @@
       "label": "协议包"
     },
     {
-      "value": "778",
+      "value": "782",
       "label": "测试用例"
     },
     {
@@ -100,6 +100,12 @@
     "sub": "每个版本都对应真实提交，覆盖文档校正、安全与测试补齐。",
     "items": [
       {
+        "version": "v2.0.5",
+        "date": "2026-12-29",
+        "title": "MBAP 帧校验与文档收口",
+        "body": "拒绝非零 MBAP 协议号及非 12 字节 FC03/FC06 帧，修复无版本 tag 时发布脚本提前退出，校正健康状态、事件、网关、框架文档与包索引计数，并补充 4 个集成回归测试。"
+      },
+      {
         "version": "v2.0.4",
         "date": "2026-12-29",
         "title": "PHPStan 基线收口",
@@ -129,6 +135,12 @@
     "heading": "版本日志",
     "sub": "最近的发布记录，完整列表在 GitHub Releases。",
     "items": [
+      {
+        "version": "v2.0.5",
+        "date": "2026-12-29",
+        "summary": "加固 Modbus 模拟器 MBAP 协议号与 FC03/FC06 帧长校验，修复无 tag 时发布脚本中断，校正文档说明并补充回归测试至 782 个。",
+        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.5"
+      },
       {
         "version": "v2.0.4",
         "date": "2026-12-29",
@@ -262,6 +274,10 @@
       "sub": "Every version maps to real commits, covering docs, security and added tests.",
       "items": [
         {
+          "title": "MBAP framing guards and docs wrap-up",
+          "body": "Reject non-zero MBAP protocol IDs and non-12-byte FC03/FC06 frames, fix release.sh abort when no tags exist, correct health-state, event, gateway, framework and package-index docs, and add four integration regression tests."
+        },
+        {
           "title": "PHPStan baseline wrap-up",
           "body": "Add baseline entries for the new PHPStan always-true finding on the pinned lin submodule."
         },
@@ -283,6 +299,9 @@
       "heading": "Changelog",
       "sub": "Recent releases; the full list is on GitHub Releases.",
       "items": [
+        {
+          "summary": "Harden Modbus simulator MBAP protocol-id and FC03/FC06 length checks, fix release script abort without tags, correct docs and add regression tests (782 tests total)."
+        },
         {
           "summary": "Add PHPStan baseline entries for the pinned lin submodule always-true finding."
         },
