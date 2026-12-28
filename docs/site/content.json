@@ -33,7 +33,7 @@
       "label": "协议包"
     },
     {
-      "value": "782",
+      "value": "785",
       "label": "测试用例"
     },
     {
@@ -100,6 +100,12 @@
     "sub": "每个版本都对应真实提交，覆盖文档校正、安全与测试补齐。",
     "items": [
       {
+        "version": "v2.0.6",
+        "date": "2026-12-29",
+        "title": "网关写入契约与连接池修复",
+        "body": "GatewayEngine 按 ConnectorInterface 契约写入，PooledStrategy 工厂失败时回滚并断开已建连接，ConnectionManager::getConnection 对连接池轮询分配；kernel 子模块更新至 5983dd9，新增 3 个回归测试。"
+      },
+      {
         "version": "v2.0.5",
         "date": "2026-12-29",
         "title": "MBAP 帧校验与文档收口",
@@ -135,6 +141,12 @@
     "heading": "版本日志",
     "sub": "最近的发布记录，完整列表在 GitHub Releases。",
     "items": [
+      {
+        "version": "v2.0.6",
+        "date": "2026-12-29",
+        "summary": "修复网关写入契约（按 point/values 调用 connector）与连接池半成品回滚/轮询读取，更新 kernel 子模块指针，补充回归测试至 785 个。",
+        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.6"
+      },
       {
         "version": "v2.0.5",
         "date": "2026-12-29",
@@ -274,6 +286,10 @@
       "sub": "Every version maps to real commits, covering docs, security and added tests.",
       "items": [
         {
+          "title": "Gateway write contract and pool fixes",
+          "body": "Make GatewayEngine write through the ConnectorInterface point/values contract, roll back partial pools and disconnect created connectors on factory failure, rotate PooledStrategy connections in ConnectionManager::getConnection, update the kernel submodule to 5983dd9, and add three regression tests."
+        },
+        {
           "title": "MBAP framing guards and docs wrap-up",
           "body": "Reject non-zero MBAP protocol IDs and non-12-byte FC03/FC06 frames, fix release.sh abort when no tags exist, correct health-state, event, gateway, framework and package-index docs, and add four integration regression tests."
         },
@@ -299,6 +315,9 @@
       "heading": "Changelog",
       "sub": "Recent releases; the full list is on GitHub Releases.",
       "items": [
+        {
+          "summary": "Fix gateway writes to follow the connector point/values contract, roll back partial pools and rotate pooled lookups, update the kernel submodule, and add regression tests (785 tests total)."
+        },
         {
           "summary": "Harden Modbus simulator MBAP protocol-id and FC03/FC06 length checks, fix release script abort without tags, correct docs and add regression tests (782 tests total)."
         },
