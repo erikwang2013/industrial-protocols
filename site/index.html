@@ -1641,17 +1641,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       <div>
         <h2 id="about-title" class="reveal">内核只定义协议是什么</h2>
         <div class="about-body reveal" style="--delay:70ms">
-        <p>内核不含具体协议实现，只提供 ProtocolRegistry、ConnectionManager 与六个核心接口。协议包通过 extra 字段自动发现并注册。</p>
+        <p>内核不含具体协议实现，只提供 ProtocolRegistry、ConnectionManager 与六个核心接口。Hyperf / ThinkPHP / Yii2 / Yii3 / Webman 适配器启动时通过 extra 字段自动发现并注册协议包。</p>
         <p>连接管理提供三种策略，网关引擎、断路器、四种重试、Prometheus 指标、PSR-14 事件与 PSR-3 日志都在内核统一处理。</p>
         </div>
         <ul class="points reveal" style="--delay:130ms">
         <li><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg><span>微内核与协议 SDK 分离</span></li>
-        <li><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg><span>15 个纯 PHP 实现</span></li>
-        <li><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg><span>25 个 Bridge 桥接</span></li>
+        <li><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg><span>12 个纯 PHP 实现</span></li>
+        <li><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg><span>27 个 Bridge 桥接</span></li>
         </ul>
         <div class="stats reveal" style="--delay:190ms">
           <div class="stat"><strong>39</strong><span>协议包</span></div>
-          <div class="stat"><strong>772</strong><span>测试用例</span></div>
+          <div class="stat"><strong>778</strong><span>测试用例</span></div>
           <div class="stat"><strong>7</strong><span>框架接入</span></div>
         </div>
       </div>
@@ -1676,7 +1676,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       <article class="feature-card reveal feature-card--accent" style="--delay:0ms">
         <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
         <h3>微内核发现</h3>
-        <p>composer extra 自动发现协议包，启动时注册进 ProtocolRegistry。</p>
+        <p>框架适配器启动时通过 composer extra 自动发现协议包，并注册进 ProtocolRegistry。</p>
       </article>
       <article class="feature-card reveal feature-card--pet" style="--delay:55ms">
         <svg class="icon" aria-hidden="true"><use href="#i-share"></use></svg>

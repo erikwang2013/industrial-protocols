@@ -33,7 +33,7 @@
       "label": "协议包"
     },
     {
-      "value": "772",
+      "value": "778",
       "label": "测试用例"
     },
     {
@@ -44,13 +44,13 @@
   "about": {
     "heading": "内核只定义协议是什么",
     "body": [
-      "内核不含具体协议实现，只提供 ProtocolRegistry、ConnectionManager 与六个核心接口。协议包通过 extra 字段自动发现并注册。",
+      "内核不含具体协议实现，只提供 ProtocolRegistry、ConnectionManager 与六个核心接口。Hyperf / ThinkPHP / Yii2 / Yii3 / Webman 适配器启动时通过 extra 字段自动发现并注册协议包。",
       "连接管理提供三种策略，网关引擎、断路器、四种重试、Prometheus 指标、PSR-14 事件与 PSR-3 日志都在内核统一处理。"
     ],
     "points": [
       "微内核与协议 SDK 分离",
-      "15 个纯 PHP 实现",
-      "25 个 Bridge 桥接"
+      "12 个纯 PHP 实现",
+      "27 个 Bridge 桥接"
     ]
   },
   "features": {
@@ -60,7 +60,7 @@
       {
         "icon": "layers",
         "title": "微内核发现",
-        "body": "composer extra 自动发现协议包，启动时注册进 ProtocolRegistry。",
+        "body": "框架适配器启动时通过 composer extra 自动发现协议包，并注册进 ProtocolRegistry。",
         "pet": "smile"
       },
       {
@@ -194,13 +194,13 @@
     "about": {
       "heading": "Kernel defines a protocol",
       "body": [
-        "The kernel contains no protocol implementations; it provides ProtocolRegistry, ConnectionManager and six core interfaces, while packages are discovered and registered through the extra field.",
+        "The kernel contains no protocol implementations; it provides ProtocolRegistry, ConnectionManager and six core interfaces, while the Hyperf, ThinkPHP, Yii2, Yii3 and Webman adapters discover and register installed packages through the extra field at boot.",
         "Connection management offers three strategies; the gateway engine, circuit breaker, four retry policies, Prometheus metrics, PSR-14 events and PSR-3 logging are all handled by the kernel."
       ],
       "points": [
         "Kernel and SDK split",
-        "15 pure PHP packages",
-        "25 Bridge packages"
+        "12 pure PHP packages",
+        "27 Bridge packages"
       ]
     },
     "features": {
@@ -209,7 +209,7 @@
       "items": [
         {
           "title": "Micro-kernel discovery",
-          "body": "Composer extra discovers protocol packages and registers them in ProtocolRegistry at boot."
+          "body": "Framework adapters discover protocol packages through composer extra and register them in ProtocolRegistry at boot."
         },
         {
           "title": "Connection management",

@@ -151,7 +151,7 @@ $result = $conn->read(['ns=0;i=2258', 'ns=2;s=Temperature']);
 ### Writing Node Values
 
 ```php
-$conn->write(['ns=2;s=SetPoint' => 100.0]);
+$conn->write('ns=2;s=SetPoint', [100.0]);
 ```
 
 ### Browsing the Address Space
@@ -207,7 +207,7 @@ $result = $conn->read('0:1:1:0x0001');  // Read module parameters
 ### Writing Record Data
 
 ```php
-$conn->write(['0:0:1:0x0100' => 0x0001]); // Write parameter
+$conn->write('0:0:1:0x0100', [0x0001]); // Write parameter
 ```
 
 ## Modbus RTU
@@ -300,27 +300,36 @@ For detailed vendor configurations, device models, and SDK paths, see the [Vendo
 ### Bridge Configuration Example
 
 ```php
-use IndustrialProtocols\Bridge\ExternalProcessBridge;
-use IndustrialProtocols\Bridge\TcpGatewayBridge;
-use IndustrialProtocols\EtherCat\EtherCatProtocol;
+// industrial-protocols.php (device configuration)
+use Erikwang2013\IndustrialProtocols\Bridge\ExternalProcessBridge;
+use Erikwang2013\IndustrialProtocols\Bridge\TcpGatewayBridge;
 
-// Method 1: Via C/C++ SDK subprocess
-$bridge = new ExternalProcessBridge('/opt/ethercat-sdk/bin/ecat_master');
+return [
+    'devices' => [
+        // Method 1: Via C/C++ SDK subprocess
+        'ethercat-device' => [
+            'protocol' => 'ethercat',
+            'bridge'   => new ExternalProcessBridge('/opt/ethercat-sdk/bin/ecat_master'),
+        ],
+        // Method 2: Via gateway hardware
+        'powerlink-device' => [
+            'protocol' => 'powerlink',
+            'bridge'   => new TcpGatewayBridge('192.168.1.200', 5555),
+        ],
+    ],
+];
+```
+
+```php
+use Erikwang2013\IndustrialProtocols\EtherCat\EtherCatProtocol;
+use Erikwang2013\IndustrialProtocols\Kernel;
+
+$kernel = new Kernel(['config_path' => __DIR__ . '/industrial-protocols.php']);
 $kernel->getProtocolRegistry()->register(new EtherCatProtocol());
 $kernel->boot();
 
-$conn = $kernel->getConnectionManager()->connect('ethercat-device', [
-    'protocol' => 'ethercat',
-    'bridge'   => $bridge,
-]);
+$conn = $kernel->getConnectionManager()->connect('ethercat-device');
 $result = $conn->read('0x6000:0x01'); // CoE SDO read
-
-// Method 2: Via gateway hardware
-$bridge = new TcpGatewayBridge('192.168.1.200', 5555);
-$conn = $kernel->getConnectionManager()->connect('powerlink-device', [
-    'protocol' => 'powerlink',
-    'bridge'   => $bridge,
-]);
 ```
 
 ### Supported Bridge Protocols
@@ -399,7 +408,7 @@ $conn->read('0105');  // PID 0x05: Coolant Temperature
 ### Publish and Subscribe
 
 ```php
-$conn->write(['sensors/temperature' => '23.5']); // Publish QoS 0
+$conn->write('sensors/temperature', ['23.5']); // Publish QoS 0
 $conn->read('sensors/#');    // Subscribe wildcard # (multi-level)
 $conn->read('sensors/+');    // Subscribe wildcard + (single-level)
 ```
@@ -480,20 +489,24 @@ Bridged through DALI gateways (Lunatone/Helvar etc.).
 ### Connection Configuration
 
 ```php
-'devices' => [
-    'dali-gw' => [
-        'protocol' => 'dali',
-        'bridge'   => new TcpGatewayBridge('192.168.1.200', 502),
+use Erikwang2013\IndustrialProtocols\Bridge\TcpGatewayBridge;
+
+return [
+    'devices' => [
+        'dali-gw' => [
+            'protocol' => 'dali',
+            'bridge'   => new TcpGatewayBridge('192.168.1.200', 502),
+        ],
     ],
-]
+];
 ```
 
 ### Lighting Control
 
 ```php
-$conn->write(['0x00' => 254]);  // Broadcast address 0x00, dim to 100%
-$conn->write(['0x01' => 128]);  // Fixture 1, dim to 50%
-$conn->read('0x01');            // Read fixture 1 status
+$conn->write('0x00', [254]);  // Broadcast address 0x00, dim to 100%
+$conn->write('0x01', [128]);  // Fixture 1, dim to 50%
+$conn->read('0x01');          // Read fixture 1 status
 ```
 
 ## Connection Management

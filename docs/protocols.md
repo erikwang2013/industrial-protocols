@@ -151,7 +151,7 @@ $result = $conn->read(['ns=0;i=2258', 'ns=2;s=Temperature']);
 ### 写入节点值
 
 ```php
-$conn->write(['ns=2;s=SetPoint' => 100.0]);
+$conn->write('ns=2;s=SetPoint', [100.0]);
 ```
 
 ### 浏览地址空间
@@ -207,7 +207,7 @@ $result = $conn->read('0:1:1:0x0001');  // 读取模块参数
 ### 写入 Record Data
 
 ```php
-$conn->write(['0:0:1:0x0100' => 0x0001]); // 写入参数
+$conn->write('0:0:1:0x0100', [0x0001]); // 写入参数
 ```
 
 ## Modbus RTU
@@ -300,27 +300,36 @@ $conn->read('device_info');    // 设备信息 (厂商/型号/版本)
 ### 桥接配置示例
 
 ```php
-use IndustrialProtocols\Bridge\ExternalProcessBridge;
-use IndustrialProtocols\Bridge\TcpGatewayBridge;
-use IndustrialProtocols\EtherCat\EtherCatProtocol;
+// industrial-protocols.php（设备配置）
+use Erikwang2013\IndustrialProtocols\Bridge\ExternalProcessBridge;
+use Erikwang2013\IndustrialProtocols\Bridge\TcpGatewayBridge;
 
-// 方式 1：通过 C/C++ SDK 子进程
-$bridge = new ExternalProcessBridge('/opt/ethercat-sdk/bin/ecat_master');
+return [
+    'devices' => [
+        // 方式 1：通过 C/C++ SDK 子进程
+        'ethercat-device' => [
+            'protocol' => 'ethercat',
+            'bridge'   => new ExternalProcessBridge('/opt/ethercat-sdk/bin/ecat_master'),
+        ],
+        // 方式 2：通过网关硬件
+        'powerlink-device' => [
+            'protocol' => 'powerlink',
+            'bridge'   => new TcpGatewayBridge('192.168.1.200', 5555),
+        ],
+    ],
+];
+```
+
+```php
+use Erikwang2013\IndustrialProtocols\EtherCat\EtherCatProtocol;
+use Erikwang2013\IndustrialProtocols\Kernel;
+
+$kernel = new Kernel(['config_path' => __DIR__ . '/industrial-protocols.php']);
 $kernel->getProtocolRegistry()->register(new EtherCatProtocol());
 $kernel->boot();
 
-$conn = $kernel->getConnectionManager()->connect('ethercat-device', [
-    'protocol' => 'ethercat',
-    'bridge'   => $bridge,
-]);
+$conn = $kernel->getConnectionManager()->connect('ethercat-device');
 $result = $conn->read('0x6000:0x01'); // CoE SDO 读取
-
-// 方式 2：通过网关硬件
-$bridge = new TcpGatewayBridge('192.168.1.200', 5555);
-$conn = $kernel->getConnectionManager()->connect('powerlink-device', [
-    'protocol' => 'powerlink',
-    'bridge'   => $bridge,
-]);
 ```
 
 ### 支持的桥接协议
@@ -399,7 +408,7 @@ $conn->read('0105');  // PID 0x05: 冷却液温度
 ### 发布与订阅
 
 ```php
-$conn->write(['sensors/temperature' => '23.5']); // 发布 QoS 0
+$conn->write('sensors/temperature', ['23.5']); // 发布 QoS 0
 $conn->read('sensors/#');    // 订阅通配符 # (多层匹配)
 $conn->read('sensors/+');    // 订阅通配符 + (单层匹配)
 ```
@@ -480,20 +489,24 @@ $conn->read('loop_current');  // 回路电流
 ### 连接配置
 
 ```php
-'devices' => [
-    'dali-gw' => [
-        'protocol' => 'dali',
-        'bridge'   => new TcpGatewayBridge('192.168.1.200', 502),
+use Erikwang2013\IndustrialProtocols\Bridge\TcpGatewayBridge;
+
+return [
+    'devices' => [
+        'dali-gw' => [
+            'protocol' => 'dali',
+            'bridge'   => new TcpGatewayBridge('192.168.1.200', 502),
+        ],
     ],
-]
+];
 ```
 
 ### 照明控制
 
 ```php
-$conn->write(['0x00' => 254]);  // 广播地址 0x00，调光至 100%
-$conn->write(['0x01' => 128]);  // 灯具 1，调光至 50%
-$conn->read('0x01');            // 读取灯具 1 状态
+$conn->write('0x00', [254]);  // 广播地址 0x00，调光至 100%
+$conn->write('0x01', [128]);  // 灯具 1，调光至 50%
+$conn->read('0x01');          // 读取灯具 1 状态
 ```
 
 ## 连接管理

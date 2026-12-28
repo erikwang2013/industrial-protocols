@@ -24,7 +24,7 @@ PHP 工业网络通信协议集 —— 微内核 + 协议 SDK 架构，覆盖 39
 
 Industrial Protocols 是一个面向 PHP 生态的工业通信协议集，采用 **微内核 + 协议 SDK** 架构。40 个 Composer 包（39 个协议包 + 微内核），每个包都是独立 GitHub 仓库和 Composer 包，通过 Packagist 按需安装。
 
-**核心理念：** 内核只定义「协议是什么」，不包含任何具体协议实现。用户按需安装协议包，内核启动时通过 `composer.json` 的 `extra` 字段自动发现并注册。
+**核心理念：** 内核只定义「协议是什么」，不包含任何具体协议实现。用户按需安装协议包；Hyperf、ThinkPHP、Yii2、Yii3、Webman 适配器启动时通过 `composer.json` 的 `extra` 字段自动发现并注册，Plain PHP 与 Laravel 需手动注册（可调用 `register()` 或 `autoDiscover()`）。
 
 ```bash
 composer require erikwang2013/industrial-protocols-kernel erikwang2013/industrial-protocols-modbus
@@ -171,7 +171,7 @@ $conn = $kernel->getConnectionManager()->connect('plc-001');
 $result = $conn->read('40001');
 echo $result['40001'];
 
-$conn->write(['40001' => 25]);
+$conn->write('40001', [25]);
 
 $health = $kernel->getConnectionManager()->health('plc-001');
 echo "{$health->state->value}, {$health->latencyMs}ms";

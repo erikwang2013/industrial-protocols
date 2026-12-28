@@ -19,16 +19,31 @@ $result = $conn->read('40001');
 $kernel->shutdown();
 ```
 
+The Plain PHP adapter is a fallback and does not auto-discover protocols. Register them with `$kernel->getProtocolRegistry()->register(...)` or call `autoDiscover(__DIR__ . '/vendor/composer/installed.json')` before `boot()`.
+
 ## Laravel
 
 ```bash
 php artisan vendor:publish --tag=industrial-protocols-config
 ```
 
+Register protocols in a service provider before using the kernel:
+
+```php
+use Erikwang2013\IndustrialProtocols\Kernel;
+use Erikwang2013\IndustrialProtocols\Modbus\ModbusProtocol;
+
+$kernel = app(Kernel::class);
+$kernel->getProtocolRegistry()->register(new ModbusProtocol());
+$kernel->boot();
+```
+
 ```php
 use Erikwang2013\IndustrialProtocols\Framework\Laravel\IndustrialProtocolsFacade;
-$result = IndustrialProtocolsFacade::connect('plc-001')->read('40001');
+$result = IndustrialProtocolsFacade::getConnectionManager()->connect('plc-001')->read('40001');
 ```
+
+The Laravel adapter does not auto-discover installed protocol packages; register them explicitly or call `autoDiscover()`.
 
 ```bash
 php artisan industrial:connect plc-001
@@ -37,7 +52,32 @@ php artisan industrial:gateway:list
 
 ## Webman
 
-Auto-discovered via `config/plugin/`. ProtocolProcess auto-boots on worker start.
+The kernel package ships `config/plugin/industrial-protocols/kernel/process.php` and `app.php`; Webman loads them and starts `ProtocolProcess`:
+
+```php
+// config/plugin/industrial-protocols/kernel/process.php
+return [
+    'industrial_protocols' => [
+        'handler' => Erikwang2013\IndustrialProtocols\Framework\Webman\ProtocolProcess::class,
+        'count'   => 1,
+    ],
+];
+```
+
+`ProtocolProcess` boots the kernel on worker start and auto-discovers protocols from `vendor/composer/installed.json`. The kernel config file is `config/plugin/industrial-protocols/kernel/config/industrial-protocols.php`, falling back to the kernel's bundled defaults when absent.
+
+`ProtocolProcess` keeps its kernel private and offers no global accessor; create a kernel in your controller or custom process:
+
+```php
+use Erikwang2013\IndustrialProtocols\Kernel;
+
+$configPath = config_path() . '/plugin/industrial-protocols/kernel/config/industrial-protocols.php';
+$kernel = new Kernel(['config_path' => $configPath]);
+$kernel->getProtocolRegistry()->autoDiscover(base_path() . '/vendor/composer/installed.json');
+$kernel->boot();
+
+$conn = $kernel->getConnectionManager()->connect('plc-001');
+```
 
 ## Hyperf
 

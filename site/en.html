@@ -1641,17 +1641,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       <div>
         <h2 id="about-title" class="reveal">Kernel defines a protocol</h2>
         <div class="about-body reveal" style="--delay:70ms">
-        <p>The kernel contains no protocol implementations; it provides ProtocolRegistry, ConnectionManager and six core interfaces, while packages are discovered and registered through the extra field.</p>
+        <p>The kernel contains no protocol implementations; it provides ProtocolRegistry, ConnectionManager and six core interfaces, while the Hyperf, ThinkPHP, Yii2, Yii3 and Webman adapters discover and register installed packages through the extra field at boot.</p>
         <p>Connection management offers three strategies; the gateway engine, circuit breaker, four retry policies, Prometheus metrics, PSR-14 events and PSR-3 logging are all handled by the kernel.</p>
         </div>
         <ul class="points reveal" style="--delay:130ms">
         <li><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg><span>Kernel and SDK split</span></li>
-        <li><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg><span>15 pure PHP packages</span></li>
-        <li><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg><span>25 Bridge packages</span></li>
+        <li><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg><span>12 pure PHP packages</span></li>
+        <li><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg><span>27 Bridge packages</span></li>
         </ul>
         <div class="stats reveal" style="--delay:190ms">
           <div class="stat"><strong>39</strong><span>Protocol packages</span></div>
-          <div class="stat"><strong>772</strong><span>Test cases</span></div>
+          <div class="stat"><strong>778</strong><span>Test cases</span></div>
           <div class="stat"><strong>7</strong><span>Framework runtimes</span></div>
         </div>
       </div>
@@ -1676,7 +1676,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       <article class="feature-card reveal feature-card--accent" style="--delay:0ms">
         <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
         <h3>Micro-kernel discovery</h3>
-        <p>Composer extra discovers protocol packages and registers them in ProtocolRegistry at boot.</p>
+        <p>Framework adapters discover protocol packages through composer extra and register them in ProtocolRegistry at boot.</p>
       </article>
       <article class="feature-card reveal feature-card--pet" style="--delay:55ms">
         <svg class="icon" aria-hidden="true"><use href="#i-share"></use></svg>
