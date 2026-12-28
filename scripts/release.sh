@@ -23,7 +23,7 @@ LATEST=$(git ls-remote --tags origin \
   | awk -F/ '{print $3}' \
   | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' \
   | sort -V \
-  | tail -1)
+  | tail -1 || true)
 LATEST="${LATEST:-v0.0.0}"
 
 IFS=. read -r MAJ MIN PAT <<< "${LATEST#v}"

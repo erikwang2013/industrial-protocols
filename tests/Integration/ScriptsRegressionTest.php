@@ -74,6 +74,29 @@ XML);
         $this->assertSame('dev', trim(implode("\n", $branch)));
     }
 
+    public function testReleaseScriptHandlesRepositoryWithoutSemverTags(): void
+    {
+        $tmp = $this->makeRepoFixture();
+        copy($this->repoRoot() . '/scripts/release.sh', $tmp . '/scripts/release.sh');
+        $git = 'git -C ' . escapeshellarg($tmp);
+        $origin = $tmp . '/origin.git';
+        exec('git init --bare -q ' . escapeshellarg($origin) . ' 2>&1', $output, $rc);
+        $this->assertSame(0, $rc);
+        exec($git . ' init -q 2>&1', $output, $rc);
+        $this->assertSame(0, $rc);
+        exec($git . ' symbolic-ref HEAD refs/heads/main', $output, $rc);
+        $this->assertSame(0, $rc);
+        exec($git . ' remote add origin ' . escapeshellarg($origin), $output, $rc);
+        $this->assertSame(0, $rc);
+
+        $result = $this->runProcess(['bash', $tmp . '/scripts/release.sh'], $tmp, "n\n");
+
+        $this->assertSame(1, $result['exit']);
+        $this->assertStringContainsString('最新版本: v0.0.0  下一个版本: v0.0.1', $result['stdout']);
+        $this->assertStringContainsString('已取消', $result['stdout']);
+        $this->assertStringNotContainsString('grep', $result['stderr']);
+    }
+
     private function repoRoot(): string
     {
         return dirname(__DIR__, 2);
@@ -94,7 +117,7 @@ XML);
      * @param string[] $cmd
      * @return array{exit: int, stdout: string, stderr: string}
      */
-    private function runProcess(array $cmd, string $cwd): array
+    private function runProcess(array $cmd, string $cwd, string $stdin = ''): array
     {
         $proc = proc_open($cmd, [
             0 => ['pipe', 'r'],
@@ -102,6 +125,9 @@ XML);
             2 => ['pipe', 'w'],
         ], $pipes, $cwd);
         $this->assertIsResource($proc);
+        if ($stdin !== '') {
+            fwrite($pipes[0], $stdin);
+        }
         fclose($pipes[0]);
         $stdout = stream_get_contents($pipes[1]);
         $stderr = stream_get_contents($pipes[2]);
