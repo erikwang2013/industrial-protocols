@@ -2,8 +2,8 @@
 // Simple Modbus TCP simulator
 // Responds to FC 0x03 (Read Holding Registers) and FC 0x06 (Write Single Register)
 
-$host = '0.0.0.0';
-$port = 502;
+$host = getenv('MODBUS_HOST') ?: '0.0.0.0';
+$port = (int) (getenv('MODBUS_PORT') ?: 502);
 
 $server = stream_socket_server("tcp://$host:$port", $errno, $errstr);
 if (!$server) {
@@ -20,52 +20,86 @@ $registers = [
     2 => 255,   // 40003 -> 255
 ];
 
+function exceptionResponse(string $tid, int $unitId, int $funcCode, int $code): string
+{
+    return $tid . pack('n', 0) . pack('n', 3)
+        . chr($unitId) . chr(($funcCode | 0x80) & 0xFF) . chr($code);
+}
+
+function handleRequest(string $request, array &$registers): string
+{
+    $tid      = substr($request, 0, 2);
+    $unitId   = ord($request[6]);
+    $funcCode = ord($request[7]);
+
+    echo "Request: TID=" . bin2hex($tid) . " Unit=$unitId FC=$funcCode\n";
+
+    switch ($funcCode) {
+        case 0x03: // Read Holding Registers
+            if (strlen($request) < 12) {
+                return exceptionResponse($tid, $unitId, $funcCode, 0x03);
+            }
+            $startAddr = unpack('n', substr($request, 8, 2))[1];
+            $quantity  = unpack('n', substr($request, 10, 2))[1];
+            echo "  Read Holding: start=$startAddr count=$quantity\n";
+
+            if ($quantity < 1 || $quantity > 125) {
+                return exceptionResponse($tid, $unitId, $funcCode, 0x03);
+            }
+            if ($startAddr + $quantity > 0x10000) {
+                return exceptionResponse($tid, $unitId, $funcCode, 0x02);
+            }
+
+            $data = '';
+            for ($i = 0; $i < $quantity; $i++) {
+                $val = $registers[$startAddr + $i] ?? 0;
+                $data .= pack('n', $val);
+            }
+            return $tid . pack('n', 0) . pack('n', 3 + strlen($data))
+                . chr($unitId) . chr(0x03) . chr(strlen($data)) . $data;
+
+        case 0x06: // Write Single Register
+            if (strlen($request) < 12) {
+                return exceptionResponse($tid, $unitId, $funcCode, 0x03);
+            }
+            $addr  = unpack('n', substr($request, 8, 2))[1];
+            $value = unpack('n', substr($request, 10, 2))[1];
+            $registers[$addr] = $value;
+            echo "  Write: addr=$addr value=$value\n";
+            // Echo back as response
+            return $request;
+
+        default:
+            echo "  Unsupported function code: $funcCode\n";
+            return exceptionResponse($tid, $unitId, $funcCode, 0x01);
+    }
+}
+
 while ($client = @stream_socket_accept($server, -1)) {
     echo "Client connected\n";
     stream_set_timeout($client, 5);
 
-    while (!feof($client)) {
-        $request = @fread($client, 260);
-        if ($request === false || $request === '') break;
+    $buffer = '';
+    $close = false;
+    while (!$close && !feof($client)) {
+        $chunk = @fread($client, 260);
+        if ($chunk === false || $chunk === '') break;
+        $buffer .= $chunk;
 
-        $tid    = substr($request, 0, 2);
-        $unitId = ord($request[6]);
-        $funcCode = ord($request[7]);
-
-        echo "Request: TID=" . bin2hex($tid) . " Unit=$unitId FC=$funcCode\n";
-
-        switch ($funcCode) {
-            case 0x03: // Read Holding Registers
-                $startAddr = unpack('n', substr($request, 8, 2))[1];
-                $quantity  = unpack('n', substr($request, 10, 2))[1];
-                echo "  Read Holding: start=$startAddr count=$quantity\n";
-
-                $data = '';
-                for ($i = 0; $i < $quantity; $i++) {
-                    $val = $registers[$startAddr + $i] ?? 0;
-                    $data .= pack('n', $val);
-                }
-                $byteCount = chr(strlen($data));
-                $response = $tid . pack('n', 0) . pack('n', 3 + strlen($data))
-                          . chr($unitId) . chr(0x03) . $byteCount . $data;
-                fwrite($client, $response);
+        // MBAP length counts unit id + PDU (2..254), so one ADU is at most 260 bytes.
+        while (strlen($buffer) >= 7) {
+            $length = unpack('n', substr($buffer, 4, 2))[1];
+            if ($length < 2 || $length > 254) {
+                echo "  Invalid MBAP length: $length\n";
+                $close = true;
                 break;
+            }
+            $frameLength = 6 + $length;
+            if (strlen($buffer) < $frameLength) break;
 
-            case 0x06: // Write Single Register
-                $addr  = unpack('n', substr($request, 8, 2))[1];
-                $value = unpack('n', substr($request, 10, 2))[1];
-                $registers[$addr] = $value;
-                echo "  Write: addr=$addr value=$value\n";
-                // Echo back as response
-                fwrite($client, $request);
-                break;
-
-            default:
-                echo "  Unsupported function code: $funcCode\n";
-                // Exception response
-                $response = $tid . pack('n', 0) . pack('n', 3)
-                          . chr($unitId) . chr($funcCode | 0x80) . chr(0x01);
-                fwrite($client, $response);
+            $request = substr($buffer, 0, $frameLength);
+            $buffer = substr($buffer, $frameLength);
+            fwrite($client, handleRequest($request, $registers));
         }
     }
 

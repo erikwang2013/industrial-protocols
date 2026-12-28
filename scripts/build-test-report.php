@@ -6,13 +6,21 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-$junit = simplexml_load_file(__DIR__ . '/../build/junit.xml');
-if ($junit === false) {
+$junitPath = __DIR__ . '/../build/junit.xml';
+if (!is_file($junitPath)) {
     fwrite(STDERR, "缺少 build/junit.xml，先运行 scripts/test-report.sh\n");
     exit(1);
 }
 
-$clover = simplexml_load_file(__DIR__ . '/../build/clover.xml');
+libxml_use_internal_errors(true);
+$junit = simplexml_load_file($junitPath);
+if ($junit === false) {
+    fwrite(STDERR, "无法解析 build/junit.xml\n");
+    exit(1);
+}
+
+$cloverPath = __DIR__ . '/../build/clover.xml';
+$clover = is_file($cloverPath) ? simplexml_load_file($cloverPath) : false;
 
 // 各套件统计：只聚合带 file 属性的类级套件，按包分组
 $suites = [];
@@ -38,7 +46,6 @@ $files = [];
 if ($clover !== false) {
     foreach ($clover->project->file as $file) {
         $path = (string) $file['name'];
-        $loc = 0;
         $covered = 0;
         $statements = 0;
         foreach ($file->class as $class) {
@@ -47,7 +54,7 @@ if ($clover !== false) {
             $covered += (int) $m['coveredstatements'];
         }
         $pct = $statements > 0 ? round($covered / $statements * 100, 1) : 100.0;
-        $files[$path] = ['loc' => $loc, 'covered' => $covered, 'statements' => $statements, 'pct' => $pct];
+        $files[$path] = ['covered' => $covered, 'statements' => $statements, 'pct' => $pct];
     }
 }
 

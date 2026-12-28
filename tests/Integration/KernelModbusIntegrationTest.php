@@ -15,6 +15,11 @@ class KernelModbusIntegrationTest extends TestCase
 {
     public function testFullFlowKernelWithModbus(): void
     {
+        $server = stream_socket_server('tcp://127.0.0.1:0', $errno, $errstr);
+        $this->assertNotFalse($server, "Cannot allocate test port: $errstr");
+        $port = (int) substr(strrchr(stream_socket_get_name($server, false), ':'), 1);
+        fclose($server);
+
         $configPath = sys_get_temp_dir() . '/integration-' . uniqid() . '.php';
         file_put_contents($configPath, '<?php return ' . var_export([
             'devices' => [
@@ -22,7 +27,7 @@ class KernelModbusIntegrationTest extends TestCase
                     'protocol' => 'modbus',
                     'variant'  => 'tcp',
                     'host'     => '127.0.0.1',
-                    'port'     => 15030,
+                    'port'     => $port,
                     'unit_id'  => 1,
                     'timeout'  => 2000,
                 ],
@@ -33,8 +38,8 @@ class KernelModbusIntegrationTest extends TestCase
 
         // Fake Modbus server runs in a separate process (proc_open) so tests
         // work even when pcntl_fork is unavailable (e.g. with swoole loaded)
-        $proc = proc_open([PHP_BINARY, '-r', <<<'STUB'
-            $server = stream_socket_server('tcp://127.0.0.1:15030');
+        $stub = str_replace('__PORT__', (string) $port, <<<'STUB'
+            $server = stream_socket_server('tcp://127.0.0.1:__PORT__');
             echo "READY\n";
             flush();
             $client = @stream_socket_accept($server, 5);
@@ -46,7 +51,8 @@ class KernelModbusIntegrationTest extends TestCase
                 fclose($client);
             }
             fclose($server);
-STUB, ], [1 => ['pipe', 'w']], $pipes);
+STUB);
+        $proc = proc_open([PHP_BINARY, '-r', $stub], [1 => ['pipe', 'w']], $pipes);
         fgets($pipes[1]);
 
         try {
@@ -65,6 +71,7 @@ STUB, ], [1 => ['pipe', 'w']], $pipes);
 
             $kernel->shutdown();
         } finally {
+            fclose($pipes[1]);
             proc_close($proc);
             if (file_exists($configPath)) unlink($configPath);
         }
@@ -87,14 +94,16 @@ STUB, ], [1 => ['pipe', 'w']], $pipes);
             'health_check_interval' => 30,
         ], true) . ';');
 
-        $kernel = new Kernel(['config_path' => $configPath]);
-        $kernel->getProtocolRegistry()->register(new ModbusProtocol());
-        $kernel->boot();
+        try {
+            $kernel = new Kernel(['config_path' => $configPath]);
+            $kernel->getProtocolRegistry()->register(new ModbusProtocol());
+            $kernel->boot();
 
-        $this->assertSame('plain', $kernel->getFramework()->getName());
+            $this->assertSame('plain', $kernel->getFramework()->getName());
 
-        $kernel->shutdown();
-
-        if (file_exists($configPath)) unlink($configPath);
+            $kernel->shutdown();
+        } finally {
+            if (file_exists($configPath)) unlink($configPath);
+        }
     }
 }
