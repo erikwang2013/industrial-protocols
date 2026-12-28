@@ -50,6 +50,10 @@ php artisan industrial:connect plc-001
 php artisan industrial:gateway:list
 ```
 
+### Octane compatibility
+
+`LaravelAdapter::isLongRunning()` detects an Octane environment (`Laravel\Octane\Octane` present and not running in console). The adapter itself does not change kernel configuration; choose coroutine adapters and connection strategies explicitly for long-running workers.
+
 ## Webman
 
 The kernel package ships `config/plugin/industrial-protocols/kernel/process.php` and `app.php`; Webman loads them and starts `ProtocolProcess`:
@@ -113,8 +117,7 @@ php bin/hyperf.php industrial:connect plc-001
 php bin/hyperf.php industrial:gateway:list
 ```
 
-The Hyperf adapter leans on coroutine support and pooled connection strategies for best throughput in a
-persistent worker.
+The Hyperf adapter reports `isLongRunning() === true`; enable kernel coroutine adapters and connection strategies (such as `PooledStrategy`) explicitly for throughput in a persistent worker.
 
 ## ThinkPHP
 

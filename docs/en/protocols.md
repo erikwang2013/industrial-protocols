@@ -51,7 +51,7 @@ $conn->write(['40001', '40002'], ['40001' => 200, '40002' => 300]);  // multiple
 
 ```php
 $health = $manager->health('plc-001');
-echo $health->state->value;    // HEALTHY | CLOSED | FAILED
+echo $health->state->value;    // HEALTHY | DEGRADED | FAULT | CLOSED | CONNECTING
 echo $health->latencyMs;       // round-trip latency
 echo $health->lastError;       // error message, if any
 ```
@@ -451,6 +451,8 @@ $conn->read('60:1:1');   // Class 1: Group 60, Variation 1, Index 1
 ]
 ```
 
+`variant` supports `mms` (pure PHP) plus `goose` and `sv`; `goose`/`sv` require a `bridge` entry in the device config, otherwise connecting throws a runtime exception.
+
 ### MMS Data Read
 
 ```php
@@ -555,8 +557,9 @@ PSR-14 events dispatched by the kernel:
 | `KernelBootedEvent` | Kernel completes boot |
 | `ConnectionConnectedEvent` | Device connection established |
 | `ConnectionDisconnectedEvent` | Device connection closed |
-| `ConnectionStateChangedEvent` | Connection state transitions |
-| `ConnectionRetryEvent` | Connection retry attempted |
-| `DataReadEvent` | Data read from a device |
-| `DataWriteEvent` | Data written to a device |
-| `DataErrorEvent` | Error during data operation |
+| `GatewayRuleStartedEvent` | Gateway rule starts executing |
+| `GatewayRuleCompletedEvent` | Gateway rule finishes successfully |
+| `GatewayRuleFailedEvent` | Gateway rule execution fails |
+| `GatewayCircuitBreakerEvent` | Gateway rule circuit breaker opens |
+
+> `ConnectionStateChangedEvent`, `ConnectionRetryEvent`, `DataReadEvent`, `DataWriteEvent`, `DataErrorEvent` and `ProtocolRegisteredEvent` are defined but not yet dispatched by the kernel; applications may dispatch them directly or wait for a future release.

@@ -4,6 +4,8 @@
 
 ## Configuration
 
+> The `gateway.rules` array in the config file is exposed through the config repository (`getGatewayRules()`) for commands such as `industrial:gateway:list`; `GatewayEngine` does not load rules from config at boot — register them explicitly with `addRule()`.
+
 ```php
 $engine->addRule(new GatewayRule(
     id: 'modbus-to-opcua',

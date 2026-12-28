@@ -51,7 +51,7 @@ $conn->write(['40001', '40002'], ['40001' => 200, '40002' => 300]);  // 多寄�
 
 ```php
 $health = $manager->health('plc-001');
-echo $health->state->value;    // HEALTHY（健康）| CLOSED（已关闭）| FAILED（故障）
+echo $health->state->value;    // HEALTHY | DEGRADED | FAULT | CLOSED | CONNECTING
 echo $health->latencyMs;       // 往返延迟（毫秒）
 echo $health->lastError;       // 最后错误信息
 ```
@@ -451,6 +451,8 @@ $conn->read('60:1:1');   // Class 1: Group 60, Variation 1, Index 1
 ]
 ```
 
+`variant` 支持 `mms`（纯 PHP 实现）以及 `goose`、`sv`；`goose`/`sv` 需要在设备配置中提供 `bridge` 配置，否则启动连接时抛出异常。
+
 ### MMS 数据读取
 
 ```php
@@ -555,8 +557,9 @@ $manager->shutdown();
 | `KernelBootedEvent` | 内核启动完成 |
 | `ConnectionConnectedEvent` | 设备连接建立 |
 | `ConnectionDisconnectedEvent` | 设备连接关闭 |
-| `ConnectionStateChangedEvent` | 连接状态变更 |
-| `ConnectionRetryEvent` | 重连尝试 |
-| `DataReadEvent` | 数据读取完成 |
-| `DataWriteEvent` | 数据写入完成 |
-| `DataErrorEvent` | 数据操作出错 |
+| `GatewayRuleStartedEvent` | 网关规则开始执行 |
+| `GatewayRuleCompletedEvent` | 网关规则执行完成 |
+| `GatewayRuleFailedEvent` | 网关规则执行失败 |
+| `GatewayCircuitBreakerEvent` | 网关规则熔断器打开 |
+
+> `ConnectionStateChangedEvent`、`ConnectionRetryEvent`、`DataReadEvent`、`DataWriteEvent`、`DataErrorEvent`、`ProtocolRegisteredEvent` 事件类已定义，内核当前尚未主动分发，可在应用层自行使用或等待后续版本。
