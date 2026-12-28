@@ -1,6 +1,6 @@
 # Industrial Protocols PHP
 
-A PHP industrial communication protocol suite — micro-kernel + protocol SDK architecture covering 39 protocols, compatible with 6 PHP runtime environments.
+A PHP industrial communication protocol suite — micro-kernel + protocol SDK architecture covering 39 protocols, compatible with 7 PHP runtime environments.
 
 > [中文版](README.md)
 

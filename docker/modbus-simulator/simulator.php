@@ -29,14 +29,20 @@ function exceptionResponse(string $tid, int $unitId, int $funcCode, int $code): 
 function handleRequest(string $request, array &$registers): string
 {
     $tid      = substr($request, 0, 2);
+    $protocolId = unpack('n', substr($request, 2, 2))[1];
     $unitId   = ord($request[6]);
     $funcCode = ord($request[7]);
 
     echo "Request: TID=" . bin2hex($tid) . " Unit=$unitId FC=$funcCode\n";
 
+    if ($protocolId !== 0) {
+        echo "  Invalid protocol id: $protocolId\n";
+        return exceptionResponse($tid, $unitId, $funcCode, 0x01);
+    }
+
     switch ($funcCode) {
         case 0x03: // Read Holding Registers
-            if (strlen($request) < 12) {
+            if (strlen($request) !== 12) {
                 return exceptionResponse($tid, $unitId, $funcCode, 0x03);
             }
             $startAddr = unpack('n', substr($request, 8, 2))[1];
@@ -59,15 +65,15 @@ function handleRequest(string $request, array &$registers): string
                 . chr($unitId) . chr(0x03) . chr(strlen($data)) . $data;
 
         case 0x06: // Write Single Register
-            if (strlen($request) < 12) {
+            if (strlen($request) !== 12) {
                 return exceptionResponse($tid, $unitId, $funcCode, 0x03);
             }
             $addr  = unpack('n', substr($request, 8, 2))[1];
             $value = unpack('n', substr($request, 10, 2))[1];
             $registers[$addr] = $value;
             echo "  Write: addr=$addr value=$value\n";
-            // Echo back as response
-            return $request;
+            // Echo back the 12-byte request as response
+            return substr($request, 0, 12);
 
         default:
             echo "  Unsupported function code: $funcCode\n";

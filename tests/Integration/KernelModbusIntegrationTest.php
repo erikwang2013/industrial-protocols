@@ -53,9 +53,12 @@ class KernelModbusIntegrationTest extends TestCase
             fclose($server);
 STUB);
         $proc = proc_open([PHP_BINARY, '-r', $stub], [1 => ['pipe', 'w']], $pipes);
-        fgets($pipes[1]);
 
         try {
+            $this->assertIsResource($proc, 'Unable to start fake Modbus server');
+            stream_set_timeout($pipes[1], 5);
+            $this->assertSame("READY\n", fgets($pipes[1]), 'Fake Modbus server did not report READY');
+
             $kernel = new Kernel(['config_path' => $configPath]);
             $kernel->getProtocolRegistry()->register(new ModbusProtocol());
             $kernel->boot();
@@ -71,8 +74,8 @@ STUB);
 
             $kernel->shutdown();
         } finally {
-            fclose($pipes[1]);
-            proc_close($proc);
+            if (isset($pipes[1]) && is_resource($pipes[1])) fclose($pipes[1]);
+            if (is_resource($proc)) proc_close($proc);
             if (file_exists($configPath)) unlink($configPath);
         }
     }

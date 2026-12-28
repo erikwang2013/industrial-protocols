@@ -115,6 +115,60 @@ class ModbusSimulatorTest extends TestCase
         fclose($client);
     }
 
+    public function testRejectsNonZeroProtocolId(): void
+    {
+        $client = $this->connect();
+
+        fwrite($client, pack('nnn', 0x0011, 1, 6) . chr(1) . chr(3) . pack('nn', 0, 1));
+        $response = $this->readBytes($client, 9);
+
+        $this->assertSame(9, strlen($response));
+        $this->assertSame("\x00\x11", substr($response, 0, 2));
+        $this->assertSame("\x00\x00", substr($response, 2, 2));
+        $this->assertSame(0x83, ord($response[7]));
+        $this->assertSame(0x01, ord($response[8]));
+        fclose($client);
+    }
+
+    public function testRejectsOversizedFunctionFrames(): void
+    {
+        $client = $this->connect();
+
+        // FC06 with MBAP length 8 (14-byte frame) must not echo the trailing bytes or write the register.
+        fwrite($client, pack('nnn', 0x0012, 0, 8) . chr(1) . chr(6) . pack('nn', 2, 999) . "\xAA\xBB");
+        $response = $this->readBytes($client, 9);
+
+        $this->assertSame(9, strlen($response));
+        $this->assertSame(0x86, ord($response[7]));
+        $this->assertSame(0x03, ord($response[8]));
+
+        fwrite($client, $this->readRequest(0x0013, 2, 1));
+        $readBack = $this->readBytes($client, 11);
+        $this->assertSame(255, unpack('n', substr($readBack, 9, 2))[1]);
+
+        // FC03 with MBAP length 8 (14-byte frame) is also rejected.
+        fwrite($client, pack('nnn', 0x0014, 0, 8) . chr(1) . chr(3) . pack('nn', 0, 1) . "\x00\x00");
+        $response = $this->readBytes($client, 9);
+        $this->assertSame(9, strlen($response));
+        $this->assertSame(0x83, ord($response[7]));
+        $this->assertSame(0x03, ord($response[8]));
+        fclose($client);
+    }
+
+    public function testRejectsTruncatedFunctionFrames(): void
+    {
+        $client = $this->connect();
+
+        // MBAP length 4 (10-byte frame) is too short for FC03.
+        fwrite($client, pack('nnn', 0x0015, 0, 4) . chr(1) . chr(3) . pack('n', 0));
+        $response = $this->readBytes($client, 9);
+
+        $this->assertSame(9, strlen($response));
+        $this->assertSame(0x83, ord($response[7]));
+        $this->assertSame(0x03, ord($response[8]));
+        fclose($client);
+    }
+
     /** @return resource */
     private function connect()
     {

@@ -87,7 +87,7 @@ php artisan industrial:gateway:list
 
 ### Octane 兼容
 
-Laravel 适配器通过 `Laravel\Octane\Octane` 检测 Octane 并配置内核以适配常驻运行。
+Laravel 适配器的 `isLongRunning()` 会检测 Octane 常驻环境（存在 `Laravel\Octane\Octane` 且非控制台）；适配器本身不修改内核配置，常驻运行时请按需选择协程适配器与连接策略。
 
 ---
 
@@ -158,7 +158,7 @@ php bin/hyperf.php industrial:connect plc-001
 php bin/hyperf.php industrial:gateway:list
 ```
 
-Hyperf 适配器利用协程支持和连接池策略，在常驻 Worker 中获得最佳性能。
+Hyperf 适配器声明 `isLongRunning() === true`；内核的协程适配器与连接策略（如 `PooledStrategy`）可在常驻 Worker 中按需启用。
 
 ---
 

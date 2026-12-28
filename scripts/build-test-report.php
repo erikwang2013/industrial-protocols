@@ -25,7 +25,8 @@ $clover = is_file($cloverPath) ? simplexml_load_file($cloverPath) : false;
 // 各套件统计：只聚合带 file 属性的类级套件，按包分组
 $suites = [];
 $total = ['tests' => 0, 'assertions' => 0, 'failures' => 0, 'errors' => 0, 'skipped' => 0];
-foreach ($junit->xpath('//testsuite[@file]') as $suite) {
+$suiteNodes = $junit->xpath('//testsuite[@file]');
+foreach ($suiteNodes === false ? [] : $suiteNodes as $suite) {
     $file = (string) $suite['file'];
     $pkg = preg_match('#/packages/([^/]+)/tests/#', $file, $m) ? $m[1] : 'tests/root';
     $s = [

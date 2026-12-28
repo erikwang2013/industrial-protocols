@@ -23,6 +23,8 @@
 ],
 ```
 
+> 注意：配置文件中的 `gateway.rules` 由配置仓库（`getGatewayRules()`）读取，供 `industrial:gateway:list` 等命令展示；`GatewayEngine` 启动时不会自动加载这些规则，需通过 `addRule()` 显式注册。
+
 ## GatewayRule 构造函数
 
 ```php
