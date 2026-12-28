@@ -1751,29 +1751,29 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   <section class="section iterations" id="iterations" aria-labelledby="iterations-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="iterations-title">从协议铺开到内核补测</h2>
-        <p>每个版本都对应真实提交，覆盖缺陷修复与测试补齐。</p>
+        <h2 id="iterations-title">从 1.1 到 2.0 的发布与加固</h2>
+        <p>每个版本都对应真实提交，覆盖文档校正、安全与测试补齐。</p>
       </div>
       <div class="timeline">
       <div class="milestone reveal" style="--delay:0ms">
-        <div class="milestone-ver">v1.1.4<time datetime="2026-09-29">2026-09-29</time></div>
-        <div><h3>发布收口</h3><p>发布 v1.1.4，作为 1.1 系列的最新版本。</p></div>
-        <img class="milestone-pet" src="assets/img/pet/expressions/knocking.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <div class="milestone-ver">v2.0.4<time datetime="2026-12-29">2026-12-29</time></div>
+        <div><h3>PHPStan 基线收口</h3><p>为新版 PHPStan 对 lin 子模块的 always-true 告警补充基线，保持静态检查通过。</p></div>
+        <img class="milestone-pet" src="assets/img/pet/expressions/smile.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
       <div class="milestone reveal" style="--delay:60ms">
-        <div class="milestone-ver">v1.1.3<time datetime="2026-08-27">2026-08-27</time></div>
-        <div><h3>全模块单元测试</h3><p>补充 752 用例、2092 断言，修复 8 处协议 bug，新增测试报告与发布脚本。</p></div>
+        <div class="milestone-ver">v2.0.3<time datetime="2026-12-29">2026-12-29</time></div>
+        <div><h3>测试报告脚本</h3><p>新增 scripts/build-test-report.php，汇总 PHPUnit 结果与覆盖率数据生成 Markdown 测试报告。</p></div>
         <img class="milestone-pet" src="assets/img/pet/expressions/pleasing.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
       <div class="milestone reveal" style="--delay:120ms">
-        <div class="milestone-ver">v1.1.2<time datetime="2026-07-26">2026-07-26</time></div>
-        <div><h3>代码审查修 31 个 bug</h3><p>跨内核与 39 个协议包完成代码审查，修复 31 个缺陷。</p></div>
-        <img class="milestone-pet" src="assets/img/pet/expressions/joy.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <div class="milestone-ver">v2.0.2<time datetime="2026-12-29">2026-12-29</time></div>
+        <div><h3>模拟器加固与文档校正</h3><p>校验 Modbus 模拟器 MBAP 帧与 FC03/FC06 边界并新增集成回归测试，修正 API 示例、自动发现说明与 778 测试统计。</p></div>
+        <img class="milestone-pet" src="assets/img/pet/expressions/knocking.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
       <div class="milestone reveal" style="--delay:180ms">
-        <div class="milestone-ver">v1.1.1<time datetime="2026-07-22">2026-07-22</time></div>
-        <div><h3>包名统一</h3><p>包重命名为 erikwang2013/industrial-protocols-*，统一 Composer 厂商前缀。</p></div>
-        <img class="milestone-pet" src="assets/img/pet/expressions/smile.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <div class="milestone-ver">v2.0.0<time datetime="2026-11-05">2026-11-05</time></div>
+        <div><h3>2.0 大版本</h3><p>移除废弃文件并加固安全，内核增加桥接可执行校验，kernel、bacnet、ethernet-ip、profinet 升至 ^2.0，站点首页与齿小轮形象上线。</p></div>
+        <img class="milestone-pet" src="assets/img/pet/expressions/joy.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
       </div>
     </div>
@@ -1784,39 +1784,39 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       <div class="versions-intro reveal">
         <h2 id="versions-title">版本日志</h2>
         <p>最近的发布记录，完整列表在 GitHub Releases。</p>
-        <span class="latest-badge"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg> 最新 v1.1.4</span>
+        <span class="latest-badge"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg> 最新 v2.0.4</span>
         <a class="btn btn-secondary" href="https://github.com/erikwang2013/industrial-protocols/releases" target="_blank" rel="noopener">全部版本 <svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
       </div>
       <div class="release-list reveal" style="--delay:90ms">
         <div class="release">
+          <div><span class="release-ver">v2.0.4</span><span class="release-date">2026-12-29</span></div>
+          <div class="release-body"><p>为新版 PHPStan 对 lin 子模块的 always-true 告警补充基线。</p></div>
+          <a href="https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.4" target="_blank" rel="noopener" aria-label="v2.0.4 发布页"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        </div>
+        <div class="release">
+          <div><span class="release-ver">v2.0.3</span><span class="release-date">2026-12-29</span></div>
+          <div class="release-body"><p>新增 scripts/build-test-report.php 测试报告脚本。</p></div>
+          <a href="https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.3" target="_blank" rel="noopener" aria-label="v2.0.3 发布页"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        </div>
+        <div class="release">
+          <div><span class="release-ver">v2.0.2</span><span class="release-date">2026-12-29</span></div>
+          <div class="release-body"><p>加固 Modbus 模拟器帧校验并补充集成回归测试，修正文档示例、自动发现说明与 778 测试统计。</p></div>
+          <a href="https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.2" target="_blank" rel="noopener" aria-label="v2.0.2 发布页"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        </div>
+        <div class="release">
+          <div><span class="release-ver">v2.0.1</span><span class="release-date">2026-11-05</span></div>
+          <div class="release-body"><p>收入生成的站点页面，缺少外部 builder 时构建脚本自动回退。</p></div>
+          <a href="https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.1" target="_blank" rel="noopener" aria-label="v2.0.1 发布页"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        </div>
+        <div class="release">
+          <div><span class="release-ver">v2.0.0</span><span class="release-date">2026-11-05</span></div>
+          <div class="release-body"><p>2.0 大版本：移除废弃文件并加固安全，内核增加桥接可执行校验，kernel、bacnet、ethernet-ip、profinet 升至 ^2.0，站点首页与齿小轮上线。</p></div>
+          <a href="https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.0" target="_blank" rel="noopener" aria-label="v2.0.0 发布页"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        </div>
+        <div class="release">
           <div><span class="release-ver">v1.1.4</span><span class="release-date">2026-09-29</span></div>
           <div class="release-body"><p>发布 v1.1.4，作为 1.1 系列的最新版本。</p></div>
           <a href="https://github.com/erikwang2013/industrial-protocols/releases/tag/v1.1.4" target="_blank" rel="noopener" aria-label="v1.1.4 发布页"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
-        </div>
-        <div class="release">
-          <div><span class="release-ver">v1.1.3</span><span class="release-date">2026-08-27</span></div>
-          <div class="release-body"><p>补充 752 用例与 2092 断言，修复 8 处协议 bug。</p></div>
-          <a href="https://github.com/erikwang2013/industrial-protocols/releases/tag/v1.1.3" target="_blank" rel="noopener" aria-label="v1.1.3 发布页"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
-        </div>
-        <div class="release">
-          <div><span class="release-ver">v1.1.2</span><span class="release-date">2026-07-26</span></div>
-          <div class="release-body"><p>代码审查修复内核与 39 个协议包的 31 个 bug。</p></div>
-          <a href="https://github.com/erikwang2013/industrial-protocols/releases/tag/v1.1.2" target="_blank" rel="noopener" aria-label="v1.1.2 发布页"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
-        </div>
-        <div class="release">
-          <div><span class="release-ver">v1.1.1</span><span class="release-date">2026-07-22</span></div>
-          <div class="release-body"><p>包名与 Composer 厂商前缀统一为 erikwang2013。</p></div>
-          <a href="https://github.com/erikwang2013/industrial-protocols/releases/tag/v1.1.1" target="_blank" rel="noopener" aria-label="v1.1.1 发布页"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
-        </div>
-        <div class="release">
-          <div><span class="release-ver">v1.1.0-worldfip</span><span class="release-date">2026-07-22</span></div>
-          <div class="release-body"><p>WorldFIP 协议包发布，README 补充内核依赖说明。</p></div>
-          <a href="https://github.com/erikwang2013/industrial-protocols/releases/tag/v1.1.0-worldfip" target="_blank" rel="noopener" aria-label="v1.1.0-worldfip 发布页"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
-        </div>
-        <div class="release">
-          <div><span class="release-ver">v1.1.0-wirelesshart</span><span class="release-date">2026-07-22</span></div>
-          <div class="release-body"><p>WirelessHART 协议包发布，README 补充内核依赖说明。</p></div>
-          <a href="https://github.com/erikwang2013/industrial-protocols/releases/tag/v1.1.0-wirelesshart" target="_blank" rel="noopener" aria-label="v1.1.0-wirelesshart 发布页"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
         </div>
       </div>
     </div>

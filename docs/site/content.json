@@ -96,32 +96,32 @@
     ]
   },
   "iterations": {
-    "heading": "从协议铺开到内核补测",
-    "sub": "每个版本都对应真实提交，覆盖缺陷修复与测试补齐。",
+    "heading": "从 1.1 到 2.0 的发布与加固",
+    "sub": "每个版本都对应真实提交，覆盖文档校正、安全与测试补齐。",
     "items": [
       {
-        "version": "v1.1.4",
-        "date": "2026-09-29",
-        "title": "发布收口",
-        "body": "发布 v1.1.4，作为 1.1 系列的最新版本。"
+        "version": "v2.0.4",
+        "date": "2026-12-29",
+        "title": "PHPStan 基线收口",
+        "body": "为新版 PHPStan 对 lin 子模块的 always-true 告警补充基线，保持静态检查通过。"
       },
       {
-        "version": "v1.1.3",
-        "date": "2026-08-27",
-        "title": "全模块单元测试",
-        "body": "补充 752 用例、2092 断言，修复 8 处协议 bug，新增测试报告与发布脚本。"
+        "version": "v2.0.3",
+        "date": "2026-12-29",
+        "title": "测试报告脚本",
+        "body": "新增 scripts/build-test-report.php，汇总 PHPUnit 结果与覆盖率数据生成 Markdown 测试报告。"
       },
       {
-        "version": "v1.1.2",
-        "date": "2026-07-26",
-        "title": "代码审查修 31 个 bug",
-        "body": "跨内核与 39 个协议包完成代码审查，修复 31 个缺陷。"
+        "version": "v2.0.2",
+        "date": "2026-12-29",
+        "title": "模拟器加固与文档校正",
+        "body": "校验 Modbus 模拟器 MBAP 帧与 FC03/FC06 边界并新增集成回归测试，修正 API 示例、自动发现说明与 778 测试统计。"
       },
       {
-        "version": "v1.1.1",
-        "date": "2026-07-22",
-        "title": "包名统一",
-        "body": "包重命名为 erikwang2013/industrial-protocols-*，统一 Composer 厂商前缀。"
+        "version": "v2.0.0",
+        "date": "2026-11-05",
+        "title": "2.0 大版本",
+        "body": "移除废弃文件并加固安全，内核增加桥接可执行校验，kernel、bacnet、ethernet-ip、profinet 升至 ^2.0，站点首页与齿小轮形象上线。"
       }
     ]
   },
@@ -130,40 +130,40 @@
     "sub": "最近的发布记录，完整列表在 GitHub Releases。",
     "items": [
       {
+        "version": "v2.0.4",
+        "date": "2026-12-29",
+        "summary": "为新版 PHPStan 对 lin 子模块的 always-true 告警补充基线。",
+        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.4"
+      },
+      {
+        "version": "v2.0.3",
+        "date": "2026-12-29",
+        "summary": "新增 scripts/build-test-report.php 测试报告脚本。",
+        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.3"
+      },
+      {
+        "version": "v2.0.2",
+        "date": "2026-12-29",
+        "summary": "加固 Modbus 模拟器帧校验并补充集成回归测试，修正文档示例、自动发现说明与 778 测试统计。",
+        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.2"
+      },
+      {
+        "version": "v2.0.1",
+        "date": "2026-11-05",
+        "summary": "收入生成的站点页面，缺少外部 builder 时构建脚本自动回退。",
+        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.1"
+      },
+      {
+        "version": "v2.0.0",
+        "date": "2026-11-05",
+        "summary": "2.0 大版本：移除废弃文件并加固安全，内核增加桥接可执行校验，kernel、bacnet、ethernet-ip、profinet 升至 ^2.0，站点首页与齿小轮上线。",
+        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.0"
+      },
+      {
         "version": "v1.1.4",
         "date": "2026-09-29",
         "summary": "发布 v1.1.4，作为 1.1 系列的最新版本。",
         "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v1.1.4"
-      },
-      {
-        "version": "v1.1.3",
-        "date": "2026-08-27",
-        "summary": "补充 752 用例与 2092 断言，修复 8 处协议 bug。",
-        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v1.1.3"
-      },
-      {
-        "version": "v1.1.2",
-        "date": "2026-07-26",
-        "summary": "代码审查修复内核与 39 个协议包的 31 个 bug。",
-        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v1.1.2"
-      },
-      {
-        "version": "v1.1.1",
-        "date": "2026-07-22",
-        "summary": "包名与 Composer 厂商前缀统一为 erikwang2013。",
-        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v1.1.1"
-      },
-      {
-        "version": "v1.1.0-worldfip",
-        "date": "2026-07-22",
-        "summary": "WorldFIP 协议包发布，README 补充内核依赖说明。",
-        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v1.1.0-worldfip"
-      },
-      {
-        "version": "v1.1.0-wirelesshart",
-        "date": "2026-07-22",
-        "summary": "WirelessHART 协议包发布，README 补充内核依赖说明。",
-        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v1.1.0-wirelesshart"
       }
     ]
   },
@@ -258,24 +258,24 @@
       ]
     },
     "iterations": {
-      "heading": "From protocol coverage to tests",
-      "sub": "Every version maps to real commits, covering bug fixes and added tests.",
+      "heading": "From 1.1 to 2.0",
+      "sub": "Every version maps to real commits, covering docs, security and added tests.",
       "items": [
         {
-          "title": "Release wrap-up",
-          "body": "Release v1.1.4 as the latest version in the 1.1 series."
+          "title": "PHPStan baseline wrap-up",
+          "body": "Add baseline entries for the new PHPStan always-true finding on the pinned lin submodule."
         },
         {
-          "title": "Unit tests for every module",
-          "body": "Add 752 cases and 2,092 assertions and fix 8 protocol bugs."
+          "title": "Test report script",
+          "body": "Add scripts/build-test-report.php to render PHPUnit results and coverage data as a Markdown test report."
         },
         {
-          "title": "Code review fixes 31 bugs",
-          "body": "Review the kernel and 39 protocol packages and fix 31 defects."
+          "title": "Simulator hardening and docs fixes",
+          "body": "Validate Modbus simulator MBAP framing and FC03/FC06 bounds with integration regression tests, and correct API examples, discovery claims and test stats."
         },
         {
-          "title": "Package name unification",
-          "body": "Rename packages to erikwang2013/industrial-protocols-* and unify the prefix."
+          "title": "2.0 major release",
+          "body": "Remove dead files and harden security, guard bridge executables in the kernel, bump kernel, bacnet, ethernet-ip and profinet to ^2.0, and launch the site homepage and Chixiaolun mascot."
         }
       ]
     },
@@ -284,22 +284,22 @@
       "sub": "Recent releases; the full list is on GitHub Releases.",
       "items": [
         {
+          "summary": "Add PHPStan baseline entries for the pinned lin submodule always-true finding."
+        },
+        {
+          "summary": "Add scripts/build-test-report.php to generate a Markdown test report from PHPUnit results."
+        },
+        {
+          "summary": "Harden Modbus simulator framing and bounds with integration regression tests, and fix docs examples, discovery claims and test stats."
+        },
+        {
+          "summary": "Track the generated site and let the build fall back when the external builder is missing."
+        },
+        {
+          "summary": "Release 2.0: remove dead files and harden security, guard bridge executables, bump kernel, bacnet, ethernet-ip and profinet to ^2.0, and ship the site with the Chixiaolun mascot."
+        },
+        {
           "summary": "Release v1.1.4 as the latest version in the 1.1 series."
-        },
-        {
-          "summary": "Add 752 cases and 2,092 assertions and fix 8 protocol bugs."
-        },
-        {
-          "summary": "Code review fixes 31 bugs across the kernel and 39 packages."
-        },
-        {
-          "summary": "Unify package names and vendor prefix as erikwang2013."
-        },
-        {
-          "summary": "Release the WorldFIP package and document kernel dependencies."
-        },
-        {
-          "summary": "Release WirelessHART and document kernel dependencies."
         }
       ]
     },
