@@ -34,7 +34,10 @@ class GatewayIntegrationTest extends TestCase
         $sourceConnector->method('isConnected')->willReturn(true);
 
         $targetConnector = $this->createMock(ConnectorInterface::class);
-        $targetConnector->method('write')->willReturnCallback(fn($p, $v) => [$p[0] ?? array_key_first($p) => array_values($v)[0] ?? 0]);
+        $targetConnector->method('write')->willReturnCallback(function ($points, $values) {
+            $point = is_array($points) ? array_values($points)[0] : $points;
+            return [$point => array_values($values)[0] ?? 0];
+        });
         $targetConnector->method('isConnected')->willReturn(true);
 
         $mockProtocol = $this->createMock(ProtocolInterface::class);
@@ -82,10 +85,7 @@ class GatewayIntegrationTest extends TestCase
         $targetConnector = $this->createMock(ConnectorInterface::class);
         $targetConnector->expects($this->once())
             ->method('write')
-            ->with(
-                $this->callback(fn($data) => reset($data) == 212),
-                $this->anything()
-            );
+            ->with('ns=1;s=Fahrenheit', [212]);
         $targetConnector->method('isConnected')->willReturn(true);
 
         $mockProtocol = $this->createMock(ProtocolInterface::class);
