@@ -22,13 +22,14 @@ $kernel->shutdown();
 注册多个协议后再启动：
 
 ```php
-$kernel->getProtocolRegistry()
-    ->register(new ModbusProtocol())
-    ->register(new BacnetProtocol())
-    ->register(new EtherNetIPProtocol());
+$registry = $kernel->getProtocolRegistry();
+$registry->register(new ModbusProtocol());
+$registry->register(new BacnetProtocol());
+$registry->register(new EtherNetIPProtocol());
+$kernel->boot();
 ```
 
-Plain PHP 适配器会在未检测到任何已知框架时自动回退生效。
+Plain PHP 适配器会在未检测到任何已知框架时自动回退生效。Kernel 不会自动注册协议：请手动 `register()`，或调用 `$kernel->getProtocolRegistry()->autoDiscover(__DIR__ . '/vendor/composer/installed.json');`。
 
 ---
 
@@ -69,10 +70,10 @@ public function boot(): void
 ```php
 use Erikwang2013\IndustrialProtocols\Framework\Laravel\IndustrialProtocolsFacade;
 
-$result = IndustrialProtocolsFacade::connect('plc-001')->read('40001');
+$result = IndustrialProtocolsFacade::getConnectionManager()->connect('plc-001')->read('40001');
 ```
 
-Facade 代理到 `app('industrial-protocols')`，返回已启动的 Kernel 实例。
+Facade 代理到 `app('industrial-protocols')`，返回已启动的 Kernel 实例。Laravel 适配器不会自动发现协议包，请在服务提供者中手动注册（如上）或在启动前调用 `autoDiscover()`。
 
 ### Artisan 命令
 
@@ -92,29 +93,34 @@ Laravel 适配器通过 `Laravel\Octane\Octane` 检测 Octane 并配置内核以
 
 ## Webman
 
-### 自动发现
+### 插件配置
 
-配置通过 `config/plugin/erikwang2013/industrial-protocols-kernel/` 自动发现。在此路径下创建配置文件即可。
-
-### ProtocolProcess
-
-`ProtocolProcess` 在 Worker 启动时自动初始化：
+内核包提供 `config/plugin/industrial-protocols/kernel/process.php` 与 `app.php`，Webman 会自动加载该插件配置并启动 `ProtocolProcess`：
 
 ```php
-// config/plugin/erikwang2013/industrial-protocols-kernel/process.php
+// config/plugin/industrial-protocols/kernel/process.php
 return [
-    'protocol' => [
+    'industrial_protocols' => [
         'handler' => Erikwang2013\IndustrialProtocols\Framework\Webman\ProtocolProcess::class,
+        'count'   => 1,
     ],
 ];
 ```
 
-协议自动发现扫描 `vendor/composer/installed.json` 中的已安装协议包。
+`ProtocolProcess` 在 Worker 启动时初始化 Kernel，协议自动发现扫描 `vendor/composer/installed.json` 中的已安装协议包。配置文件路径为 `config/plugin/industrial-protocols/kernel/config/industrial-protocols.php`，文件不存在时回退到内核自带的默认配置。
 
 ### 使用方式
 
+`ProtocolProcess` 内部持有自己的 Kernel 实例，没有全局单例访问方法；在控制器或自定义进程中可直接创建 Kernel：
+
 ```php
-$kernel = \Erikwang2013\IndustrialProtocols\Kernel::getInstance(); // 单例访问
+use Erikwang2013\IndustrialProtocols\Kernel;
+
+$configPath = config_path() . '/plugin/industrial-protocols/kernel/config/industrial-protocols.php';
+$kernel = new Kernel(['config_path' => $configPath]);
+$kernel->getProtocolRegistry()->autoDiscover(base_path() . '/vendor/composer/installed.json');
+$kernel->boot();
+
 $conn = $kernel->getConnectionManager()->connect('plc-001');
 ```
 

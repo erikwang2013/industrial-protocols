@@ -22,7 +22,7 @@ A PHP industrial communication protocol suite — micro-kernel + protocol SDK ar
 
 Industrial Protocols is an industrial communication protocol suite for the PHP ecosystem, built on a **micro-kernel + protocol SDK** architecture. 40 Composer packages (39 protocol packages + micro-kernel), each as an independent GitHub repository and Composer package, installed on-demand via Packagist.
 
-**Core philosophy:** The kernel only defines "what a protocol is" — it contains zero protocol implementations. Users install only what they need. The kernel auto-discovers installed protocol packages at boot via the `composer.json` `extra` field.
+**Core philosophy:** The kernel only defines "what a protocol is" — it contains zero protocol implementations. Users install only what they need. The Hyperf, ThinkPHP, Yii2, Yii3 and Webman adapters auto-discover installed protocol packages at boot via the `composer.json` `extra` field; Plain PHP and Laravel register protocols explicitly (`register()` or `autoDiscover()`).
 
 ```bash
 composer require erikwang2013/industrial-protocols-kernel erikwang2013/industrial-protocols-modbus
@@ -169,7 +169,7 @@ $conn = $kernel->getConnectionManager()->connect('plc-001');
 $result = $conn->read('40001');
 echo $result['40001'];
 
-$conn->write(['40001' => 25]);
+$conn->write('40001', [25]);
 
 $health = $kernel->getConnectionManager()->health('plc-001');
 echo "{$health->state->value}, {$health->latencyMs}ms";

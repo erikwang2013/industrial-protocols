@@ -9,6 +9,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+BRANCH="$(git branch --show-current)"
+if [[ "${BRANCH}" != "main" ]]; then
+  echo "error: release.sh 只能在 main 分支运行（当前: ${BRANCH:-detached}）" >&2
+  exit 1
+fi
+
 PART="${1:-patch}"
 NEXT_MSG="${2:-Release v%s}"
 
@@ -37,7 +43,7 @@ echo "==> 测试门禁"
 vendor/bin/phpunit --no-coverage
 
 echo "==> 提交并推送"
-git add -A
+git add -u
 git commit -m "release: ${NEXT}" --allow-empty
 git push origin main
 
