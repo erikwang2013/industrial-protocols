@@ -115,7 +115,10 @@ XML);
         $tmp = sys_get_temp_dir() . '/industrial-scripts-' . bin2hex(random_bytes(6));
         mkdir($tmp . '/scripts', 0777, true);
         mkdir($tmp . '/build', 0777, true);
-        copy($this->repoRoot() . '/scripts/build-test-report.php', $tmp . '/scripts/build-test-report.php');
+        $reportScript = $this->repoRoot() . '/scripts/build-test-report.php';
+        if (is_file($reportScript)) {
+            copy($reportScript, $tmp . '/scripts/build-test-report.php');
+        }
         symlink($this->repoRoot() . '/vendor', $tmp . '/vendor');
         $this->tempDirs[] = $tmp;
         return $tmp;
