@@ -44,7 +44,7 @@
   "about": {
     "heading": "内核只定义协议是什么",
     "body": [
-      "内核不含具体协议实现，只提供 ProtocolRegistry、ConnectionManager 与六个核心接口。Hyperf / ThinkPHP / Yii2 / Yii3 / Webman 适配器启动时通过 extra 字段自动发现并注册协议包。",
+      "内核不含具体协议实现，只提供 ProtocolRegistry、ConnectionManager 与六个核心接口。Hyperf / ThinkPHP / Yii2 / Yii3 / Webman 适配器启动时通过 extra 字段自动发现并注册协议包；Laravel 与 Plain PHP 需手动注册。",
       "连接管理提供三种策略，网关引擎、断路器、四种重试、Prometheus 指标、PSR-14 事件与 PSR-3 日志都在内核统一处理。"
     ],
     "points": [
@@ -100,6 +100,12 @@
     "sub": "每个版本都对应真实提交，覆盖文档校正、安全与测试补齐。",
     "items": [
       {
+        "version": "v2.0.7",
+        "date": "2026-12-29",
+        "title": "移植版版本同步与适配器说明校正",
+        "body": "同步站点中 Rust 移植版 v2.0.1 与 Go 移植版 v1.1.6 的版本号与安装示例，并校正框架适配器自动发现范围：Hyperf / ThinkPHP / Yii2 / Yii3 / Webman 自动发现，Laravel 与 Plain PHP 需手动注册。"
+      },
+      {
         "version": "v2.0.6",
         "date": "2026-12-29",
         "title": "网关写入契约与连接池修复",
@@ -141,6 +147,12 @@
     "heading": "版本日志",
     "sub": "最近的发布记录，完整列表在 GitHub Releases。",
     "items": [
+      {
+        "version": "v2.0.7",
+        "date": "2026-12-29",
+        "summary": "同步 Rust 移植版 v2.0.1 与 Go 移植版 v1.1.6 的站点版本与安装示例，并校正框架适配器自动发现范围说明。",
+        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.7"
+      },
       {
         "version": "v2.0.6",
         "date": "2026-12-29",
@@ -218,7 +230,7 @@
     "about": {
       "heading": "Kernel defines a protocol",
       "body": [
-        "The kernel contains no protocol implementations; it provides ProtocolRegistry, ConnectionManager and six core interfaces, while the Hyperf, ThinkPHP, Yii2, Yii3 and Webman adapters discover and register installed packages through the extra field at boot.",
+        "The kernel contains no protocol implementations; it provides ProtocolRegistry, ConnectionManager and six core interfaces, while the Hyperf, ThinkPHP, Yii2, Yii3 and Webman adapters discover and register installed packages through the extra field at boot; Laravel and Plain PHP register protocols explicitly.",
         "Connection management offers three strategies; the gateway engine, circuit breaker, four retry policies, Prometheus metrics, PSR-14 events and PSR-3 logging are all handled by the kernel."
       ],
       "points": [
@@ -286,6 +298,10 @@
       "sub": "Every version maps to real commits, covering docs, security and added tests.",
       "items": [
         {
+          "title": "Port version sync and adapter notes",
+          "body": "Sync the site's Rust port v2.0.1 and Go port v1.1.6 versions and install examples, and clarify which framework adapters auto-discover protocols: Hyperf, ThinkPHP, Yii2, Yii3 and Webman auto-discover, while Laravel and Plain PHP register explicitly."
+        },
+        {
           "title": "Gateway write contract and pool fixes",
           "body": "Make GatewayEngine write through the ConnectorInterface point/values contract, roll back partial pools and disconnect created connectors on factory failure, rotate PooledStrategy connections in ConnectionManager::getConnection, update the kernel submodule to 5983dd9, and add three regression tests."
         },
@@ -315,6 +331,9 @@
       "heading": "Changelog",
       "sub": "Recent releases; the full list is on GitHub Releases.",
       "items": [
+        {
+          "summary": "Sync the Rust port v2.0.1 and Go port v1.1.6 versions and install examples on the site, and clarify which framework adapters auto-discover protocols."
+        },
         {
           "summary": "Fix gateway writes to follow the connector point/values contract, roll back partial pools and rotate pooled lookups, update the kernel submodule, and add regression tests (785 tests total)."
         },

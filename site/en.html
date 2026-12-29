@@ -1641,7 +1641,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       <div>
         <h2 id="about-title" class="reveal">Kernel defines a protocol</h2>
         <div class="about-body reveal" style="--delay:70ms">
-        <p>The kernel contains no protocol implementations; it provides ProtocolRegistry, ConnectionManager and six core interfaces, while the Hyperf, ThinkPHP, Yii2, Yii3 and Webman adapters discover and register installed packages through the extra field at boot.</p>
+        <p>The kernel contains no protocol implementations; it provides ProtocolRegistry, ConnectionManager and six core interfaces, while the Hyperf, ThinkPHP, Yii2, Yii3 and Webman adapters discover and register installed packages through the extra field at boot; Laravel and Plain PHP register protocols explicitly.</p>
         <p>Connection management offers three strategies; the gateway engine, circuit breaker, four retry policies, Prometheus metrics, PSR-14 events and PSR-3 logging are all handled by the kernel.</p>
         </div>
         <ul class="points reveal" style="--delay:130ms">
@@ -1756,31 +1756,36 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       </div>
       <div class="timeline">
       <div class="milestone reveal" style="--delay:0ms">
+        <div class="milestone-ver">v2.0.7<time datetime="2026-12-29">2026-12-29</time></div>
+        <div><h3>Port version sync and adapter notes</h3><p>Sync the site's Rust port v2.0.1 and Go port v1.1.6 versions and install examples, and clarify which framework adapters auto-discover protocols: Hyperf, ThinkPHP, Yii2, Yii3 and Webman auto-discover, while Laravel and Plain PHP register explicitly.</p></div>
+        <img class="milestone-pet" src="assets/img/pet/expressions/tongue.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </div>
+      <div class="milestone reveal" style="--delay:60ms">
         <div class="milestone-ver">v2.0.6<time datetime="2026-12-29">2026-12-29</time></div>
         <div><h3>Gateway write contract and pool fixes</h3><p>Make GatewayEngine write through the ConnectorInterface point/values contract, roll back partial pools and disconnect created connectors on factory failure, rotate PooledStrategy connections in ConnectionManager::getConnection, update the kernel submodule to 5983dd9, and add three regression tests.</p></div>
         <img class="milestone-pet" src="assets/img/pet/expressions/coquettish.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
-      <div class="milestone reveal" style="--delay:60ms">
+      <div class="milestone reveal" style="--delay:120ms">
         <div class="milestone-ver">v2.0.5<time datetime="2026-12-29">2026-12-29</time></div>
         <div><h3>MBAP framing guards and docs wrap-up</h3><p>Reject non-zero MBAP protocol IDs and non-12-byte FC03/FC06 frames, fix release.sh abort when no tags exist, correct health-state, event, gateway, framework and package-index docs, and add four integration regression tests.</p></div>
         <img class="milestone-pet" src="assets/img/pet/expressions/cute.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
-      <div class="milestone reveal" style="--delay:120ms">
+      <div class="milestone reveal" style="--delay:180ms">
         <div class="milestone-ver">v2.0.4<time datetime="2026-12-29">2026-12-29</time></div>
         <div><h3>PHPStan baseline wrap-up</h3><p>Add baseline entries for the new PHPStan always-true finding on the pinned lin submodule.</p></div>
         <img class="milestone-pet" src="assets/img/pet/expressions/smile.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
-      <div class="milestone reveal" style="--delay:180ms">
+      <div class="milestone reveal" style="--delay:240ms">
         <div class="milestone-ver">v2.0.3<time datetime="2026-12-29">2026-12-29</time></div>
         <div><h3>Test report script</h3><p>Add scripts/build-test-report.php to render PHPUnit results and coverage data as a Markdown test report.</p></div>
         <img class="milestone-pet" src="assets/img/pet/expressions/pleasing.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
-      <div class="milestone reveal" style="--delay:240ms">
+      <div class="milestone reveal" style="--delay:300ms">
         <div class="milestone-ver">v2.0.2<time datetime="2026-12-29">2026-12-29</time></div>
         <div><h3>Simulator hardening and docs fixes</h3><p>Validate Modbus simulator MBAP framing and FC03/FC06 bounds with integration regression tests, and correct API examples, discovery claims and test stats.</p></div>
         <img class="milestone-pet" src="assets/img/pet/expressions/knocking.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
-      <div class="milestone reveal" style="--delay:300ms">
+      <div class="milestone reveal" style="--delay:360ms">
         <div class="milestone-ver">v2.0.0<time datetime="2026-11-05">2026-11-05</time></div>
         <div><h3>2.0 major release</h3><p>Remove dead files and harden security, guard bridge executables in the kernel, bump kernel, bacnet, ethernet-ip and profinet to ^2.0, and launch the site homepage and Chixiaolun mascot.</p></div>
         <img class="milestone-pet" src="assets/img/pet/expressions/joy.svg" width="320" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -1794,10 +1799,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       <div class="versions-intro reveal">
         <h2 id="versions-title">Changelog</h2>
         <p>Recent releases; the full list is on GitHub Releases.</p>
-        <span class="latest-badge"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg> Latest v2.0.6</span>
+        <span class="latest-badge"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check"></use></svg> Latest v2.0.7</span>
         <a class="btn btn-secondary" href="https://github.com/erikwang2013/industrial-protocols/releases" target="_blank" rel="noopener">All versions <svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
       </div>
       <div class="release-list reveal" style="--delay:90ms">
+        <div class="release">
+          <div><span class="release-ver">v2.0.7</span><span class="release-date">2026-12-29</span></div>
+          <div class="release-body"><p>Sync the Rust port v2.0.1 and Go port v1.1.6 versions and install examples on the site, and clarify which framework adapters auto-discover protocols.</p></div>
+          <a href="https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.7" target="_blank" rel="noopener" aria-label="v2.0.7 release page"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        </div>
         <div class="release">
           <div><span class="release-ver">v2.0.6</span><span class="release-date">2026-12-29</span></div>
           <div class="release-body"><p>Fix gateway writes to follow the connector point/values contract, roll back partial pools and rotate pooled lookups, update the kernel submodule, and add regression tests (785 tests total).</p></div>
