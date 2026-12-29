@@ -140,7 +140,7 @@ composer require erikwang2013/industrial-protocols-kernel erikwang2013/industria
 | **Laravel** | `Illuminate\Foundation\Application` | Octane Swoole | ServiceProvider + Facade + artisan |
 | **Webman** | `Workerman\Worker` | Swoole/Fiber | config/plugin auto-discovery |
 | **Hyperf** | `Hyperf\Framework\ApplicationFactory` | Swoole native | ConfigProvider + DI |
-| **ThinkPHP** | `think\App` | think-swoole | services.php + singleton |
+| **ThinkPHP** | `think\App` | think-swoole | `IndustrialProtocolsService::boot()` + static singleton |
 | **Yii2** | `yii\base\Application` | swoole-yii2 | Bootstrap + component |
 | **Yii3** | `Yiisoft\Yii\Runner\ApplicationRunner` | RoadRunner / Swoole | config/common/di.php + KernelFactory |
 
@@ -212,7 +212,7 @@ return [
 
 ## Requirements
 
-- PHP >= 8.1
+- PHP >= 8.1 (CI covers 8.1–8.6; 785 tests / 2199 assertions)
 - Composer
 
 ---

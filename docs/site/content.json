@@ -100,6 +100,12 @@
     "sub": "每个版本都对应真实提交，覆盖文档校正、安全与测试补齐。",
     "items": [
       {
+        "version": "v2.0.8",
+        "date": "2026-12-29",
+        "title": "PHP 8.5/8.6 兼容与 ThinkPHP 校验",
+        "body": "补齐 PHP 8.5/8.6 兼容：CI 矩阵扩展至 8.1–8.6，完整测试套件 785 个用例 / 2199 个断言在 PHP 8.5.6 通过；补全 ThinkPHP 8 集成文档与校验，确认服务发现、静态单例启动与配置文件要求，并提示写入 app/service.php 会触发 TypeError。"
+      },
+      {
         "version": "v2.0.7",
         "date": "2026-12-29",
         "title": "移植版版本同步与适配器说明校正",
@@ -147,6 +153,12 @@
     "heading": "版本日志",
     "sub": "最近的发布记录，完整列表在 GitHub Releases。",
     "items": [
+      {
+        "version": "v2.0.8",
+        "date": "2026-12-29",
+        "summary": "适配 PHP 8.5/8.6（CI 矩阵扩展至 8.1–8.6），补全 ThinkPHP 8 集成说明与启动校验，785 个测试用例 / 2199 个断言通过。",
+        "url": "https://github.com/erikwang2013/industrial-protocols/releases/tag/v2.0.8"
+      },
       {
         "version": "v2.0.7",
         "date": "2026-12-29",
@@ -298,6 +310,10 @@
       "sub": "Every version maps to real commits, covering docs, security and added tests.",
       "items": [
         {
+          "title": "PHP 8.5/8.6 compatibility and ThinkPHP check",
+          "body": "Verify PHP 8.5/8.6 compatibility: extend the CI matrix to 8.1–8.6 and run the full test suite (785 tests / 2199 assertions) successfully on PHP 8.5.6; expand ThinkPHP 8 integration docs and checks, confirming service discovery, static singleton startup and config file requirements while noting that registering in app/service.php triggers a TypeError."
+        },
+        {
           "title": "Port version sync and adapter notes",
           "body": "Sync the site's Rust port v2.0.1 and Go port v1.1.6 versions and install examples, and clarify which framework adapters auto-discover protocols: Hyperf, ThinkPHP, Yii2, Yii3 and Webman auto-discover, while Laravel and Plain PHP register explicitly."
         },
@@ -332,6 +348,9 @@
       "sub": "Recent releases; the full list is on GitHub Releases.",
       "items": [
         {
+          "summary": "Verify PHP 8.5/8.6 compatibility (CI matrix extended to 8.1–8.6) and validate ThinkPHP 8 integration docs and startup checks; 785 tests / 2199 assertions pass."
+        },
+        {
           "summary": "Sync the Rust port v2.0.1 and Go port v1.1.6 versions and install examples on the site, and clarify which framework adapters auto-discover protocols."
         },
         {
@@ -365,7 +384,7 @@
       "sub": "Install the kernel and a protocol package, then read a register.",
       "tabs": [
         {
-          "meta": "PHP >= 8.1"
+          "meta": "PHP >= 8.1 · 8.1–8.6"
         },
         {
           "meta": "Rust 1.75 / workspace"
@@ -393,7 +412,7 @@
       {
         "id": "php",
         "label": "PHP",
-        "meta": "PHP >= 8.1",
+        "meta": "PHP >= 8.1 · 8.1–8.6",
         "install": "composer require erikwang2013/industrial-protocols-kernel erikwang2013/industrial-protocols-modbus",
         "usage": "use Erikwang2013\\IndustrialProtocols\\Kernel;\nuse Erikwang2013\\IndustrialProtocols\\Modbus\\ModbusProtocol;\n\n$kernel = new Kernel(['config_path' => __DIR__ . '/industrial-protocols.php']);\n$kernel->getProtocolRegistry()->register(new ModbusProtocol());\n$kernel->boot();\n\n$conn = $kernel->getConnectionManager()->connect('plc-001');\n$result = $conn->read('40001');\necho $result['40001'];",
         "readme": "https://github.com/erikwang2013/industrial-protocols#readme"

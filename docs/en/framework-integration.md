@@ -121,10 +121,34 @@ The Hyperf adapter reports `isLongRunning() === true`; enable kernel coroutine a
 
 ## ThinkPHP
 
+### Configuration file
+
+`IndustrialProtocolsService` reads `config/industrial-protocols.php` under the application root by default. When that file is missing the kernel throws a `RuntimeException` (this adapter does not fall back to the kernel's bundled defaults), so copy it from the kernel package first:
+
+```bash
+cp vendor/erikwang2013/industrial-protocols-kernel/config/industrial-protocols.php config/industrial-protocols.php
+```
+
+You can also pass an explicit path to `boot()`.
+
+### Service startup
+
 ```php
 use Erikwang2013\IndustrialProtocols\Framework\ThinkPHP\IndustrialProtocolsService;
+
 $kernel = IndustrialProtocolsService::boot();
+$conn = $kernel->getConnectionManager()->connect('plc-001');
+
+// Fetch the singleton later
+$kernel = IndustrialProtocolsService::kernel();
+
+// Shut down when done
+IndustrialProtocolsService::shutdown();
 ```
+
+The service keeps a static Kernel singleton and auto-discovers protocol packages from `vendor/composer/installed.json`.
+
+> **Note:** do not add `IndustrialProtocolsService` to `app/service.php`. It does not extend `think\Service`, so ThinkPHP 8 throws a `TypeError` in `App::bootService()`; the kernel also declares no `extra.think.services`, so `php think service:discover` does not discover it. Call `IndustrialProtocolsService::boot()` manually from your entry point or controller.
 
 ## Yii2
 

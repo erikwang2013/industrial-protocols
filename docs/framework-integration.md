@@ -164,6 +164,16 @@ Hyperf 适配器声明 `isLongRunning() === true`；内核的协程适配器与�
 
 ## ThinkPHP
 
+### 配置文件
+
+`IndustrialProtocolsService` 默认读取应用根目录下的 `config/industrial-protocols.php`。文件不存在时内核会抛出 `RuntimeException`（该适配器当前不回退到内核自带默认配置），请先从内核包复制一份：
+
+```bash
+cp vendor/erikwang2013/industrial-protocols-kernel/config/industrial-protocols.php config/industrial-protocols.php
+```
+
+也可以在 `boot()` 时显式传入配置路径。
+
 ### 服务启动
 
 ```php
@@ -179,7 +189,9 @@ $kernel = IndustrialProtocolsService::kernel();
 IndustrialProtocolsService::shutdown();
 ```
 
-服务类内部维护一个静态 Kernel 单例。协议自动发现扫描 `vendor/composer/installed.json`。
+服务类内部维护一个静态 Kernel 单例，启动时自动从 `vendor/composer/installed.json` 发现协议包。
+
+> **注意：** 不要把 `IndustrialProtocolsService` 写入 `app/service.php`。它不继承 `think\Service`，ThinkPHP 8 在 `App::bootService()` 中会抛出 `TypeError`；内核也未声明 `extra.think.services`，`php think service:discover` 不会发现该服务。请在入口或控制器中手动调用 `IndustrialProtocolsService::boot()`。
 
 ---
 
