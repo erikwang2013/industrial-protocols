@@ -391,7 +391,7 @@
         "id": "go",
         "label": "Go",
         "meta": "Go 1.24 / go.work",
-        "install": "go get github.com/erikwang2013/industrial-protocols-go/kernel@v1.1.4\ngo get github.com/erikwang2013/industrial-protocols-go/protocols/ethernet/modbus@v1.1.4",
+        "install": "go get github.com/erikwang2013/industrial-protocols-go/kernel@v1.1.5\ngo get github.com/erikwang2013/industrial-protocols-go/protocols/ethernet/modbus@v1.1.5",
         "usage": "import (\n    \"github.com/erikwang2013/industrial-protocols-go/kernel\"\n    \"github.com/erikwang2013/industrial-protocols-go/kernel/transport\"\n    \"github.com/erikwang2013/industrial-protocols-go/protocols/ethernet/modbus\"\n)\n\ntr, _ := transport.DialTCP(\"192.168.1.10:502\")\ndefer tr.Close()\n\ncodec, _ := modbus.NewCodec(\"tcp\")\nreq := &kernel.Request{Function: \"read_holding_registers\", Address: \"40001\", Count: 2}\nreq.Metadata[\"unit_id\"] = byte(1)\n\nraw, _ := codec.Encode(req)\ntr.Write(raw)\nbuf := make([]byte, 256)\nn, _ := tr.Read(buf)\nresp, _ := codec.Decode(buf[:n])\n_ = resp",
         "readme": "https://github.com/erikwang2013/industrial-protocols-go#readme"
       }
@@ -405,7 +405,7 @@
         "language": "rust",
         "name": "industrial-protocols-rust",
         "repo": "https://github.com/erikwang2013/industrial-protocols-rust",
-        "version": "v1.1.2",
+        "version": "v2.0.1",
         "meta": "Rust 1.75 / workspace",
         "tagline": "38 种协议的 Rust 实现",
         "description": "按 Rust 生态重写微内核与协议 SDK，覆盖 38 种工业协议，45 个 crate 按需依赖。",
@@ -419,7 +419,7 @@
         "language": "go",
         "name": "industrial-protocols-go",
         "repo": "https://github.com/erikwang2013/industrial-protocols-go",
-        "version": "v1.1.4",
+        "version": "v1.1.5",
         "meta": "Go 1.24 / go.work",
         "tagline": "40 种协议的 Go 实现",
         "description": "Go 版微内核与协议 SDK，覆盖 40 种工业协议，14 个纯软实现与 26 个带驱动的硬件 SDK。",
