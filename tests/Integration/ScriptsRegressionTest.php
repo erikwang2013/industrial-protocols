@@ -23,6 +23,10 @@ class ScriptsRegressionTest extends TestCase
 
     public function testBuildTestReportMissingJunitFailsWithoutPhpWarning(): void
     {
+        if (!is_file($this->repoRoot() . '/scripts/build-test-report.php')) {
+            $this->markTestSkipped('scripts/build-test-report.php is dev-only');
+        }
+
         $tmp = $this->makeRepoFixture();
 
         $result = $this->runProcess([PHP_BINARY, $tmp . '/scripts/build-test-report.php'], $tmp);
@@ -34,6 +38,10 @@ class ScriptsRegressionTest extends TestCase
 
     public function testBuildTestReportWithoutCloverHasNoWarnings(): void
     {
+        if (!is_file($this->repoRoot() . '/scripts/build-test-report.php')) {
+            $this->markTestSkipped('scripts/build-test-report.php is dev-only');
+        }
+
         $tmp = $this->makeRepoFixture();
         file_put_contents($tmp . '/build/junit.xml', <<<'XML'
 <?xml version="1.0" encoding="UTF-8"?>
