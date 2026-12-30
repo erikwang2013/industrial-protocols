@@ -1,0 +1,18 @@
+# industrial-protocols
+
+> 面向 PHP 的工业通信协议集，采用微内核加协议 SDK 架构，覆盖 39 个协议包与 7 种运行时，内置连接管理、网关引擎、熔断、重试、Prometheus 指标与安全策略。
+
+> A PHP industrial communication protocol suite built on a micro-kernel and protocol SDK, with 39 protocol packages, seven runtimes, connection management, a gateway engine, circuit breaking, retries, Prometheus metrics and security policies.
+
+- URL: https://package.erik.xyz/industrial/
+- Languages: zh-CN, en
+- Author: erik (https://erik.xyz)
+- Sitemap: https://package.erik.xyz/industrial/sitemap.xml
+
+## 中文页面
+
+- [industrial-protocols · 39 个协议包共享一颗微内核](https://package.erik.xyz/industrial/): 面向 PHP 的工业通信协议集，采用微内核加协议 SDK 架构，覆盖 39 个协议包与 7 种运行时，内置连接管理、网关引擎、熔断、重试、Prometheus 指标与安全策略。
+
+## English pages
+
+- [industrial-protocols · One kernel, 39 protocols](https://package.erik.xyz/industrial/en.html): A PHP industrial communication protocol suite built on a micro-kernel and protocol SDK, with 39 protocol packages, seven runtimes, connection management, a gateway engine, circuit breaking, retries, Prometheus metrics and security policies.
